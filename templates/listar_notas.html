@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Listar Notas{% endblock %}
+{% block content %}
+<h3 class="text-primary mb-4 text-center">Listado de Notas</h3>
+<table class="table table-bordered text-center">
+  <thead class="table-primary">
+    <tr><th>Título</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+  {% for nota in notas %}
+    <tr>
+      <td>{{ nota['titulo'] }}</td>
+      <td>
+        <a href="{{ url_for('modificar_nota', id=nota['id']) }}" class="btn btn-warning btn-sm">Modificar</a>
+        <a href="{{ url_for('eliminar_nota', id=nota['id']) }}" class="btn btn-danger btn-sm"
+           onclick="return confirm('¿Seguro que deseas eliminar esta nota?');">Eliminar</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

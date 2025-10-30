@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Notas Unison{% endblock %}
+
+{% block content %}
+<div class="text-center">
+  <img src="{{ url_for('static', filename='img/logo_unison.png') }}" width="150" alt="Logo Unison" class="mb-4">
+  <h1 class="text-primary">Bienvenidos a Notas Unison</h1>
+  <p class="lead">Sistema para administrar tus notas con Flask y SQLite</p>
+
+  <h4 class="mt-4">Integrantes del equipo</h4>
+  <ul class="list-group mx-auto" style="max-width: 300px;">
+    <li class="list-group-item">Caleb Romo</li>
+  </ul>
+</div>
+{% endblock %}
